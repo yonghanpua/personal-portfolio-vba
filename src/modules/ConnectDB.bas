@@ -106,6 +106,8 @@ Public Function InsertTransaction(ByVal transaction As String, _
     Dim conn As ADODB.connection
     Dim cmd As ADODB.Command
     
+    Set cmd = New ADODB.Command
+    
     Set conn = GetDBConnection()
     If conn Is Nothing Then
         InsertTransaction = False
@@ -123,9 +125,9 @@ Public Function InsertTransaction(ByVal transaction As String, _
         ' Append parameters in the SAME ORDER as the ? placeholders
         .Parameters.Append .CreateParameter("transaction", adVarChar, adParamInput, 10, transaction)
         .Parameters.Append .CreateParameter("ticker", adVarChar, adParamInput, 20, ticker)
-        .Parameters.Append .CreateParameter("transDate", adDate, adParamInput, transDate)
-        .Parameters.Append .CreateParameter("shares", adDouble, adParamInput, shares)
-        .Parameters.Append .CreateParameter("price", adDouble, adParamInput, price)
+        .Parameters.Append .CreateParameter("transDate", adDate, adParamInput, 0, transDate)
+        .Parameters.Append .CreateParameter("shares", adDouble, adParamInput, 0, shares)
+        .Parameters.Append .CreateParameter("price", adDouble, adParamInput, 0, price)
         .Parameters.Append .CreateParameter("currencyCode", adVarChar, adParamInput, 3, currencyCode)
         .Parameters.Append .CreateParameter("platform", adVarChar, adParamInput, 50, Platform)
         
